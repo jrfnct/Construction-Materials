@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intro to Aggregates | Construction Technology</title>
+    <style>
+        :root {
+            --stone-dark: #4A4A4A;
+            --stone-light: #D6D6D6;
+            --construction-yellow: #FFD700;
+            --slate: #2F4F4F;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f0f0;
+            color: var(--stone-dark);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .app-container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+            border-top: 8px solid var(--stone-dark);
+        }
+
+        header {
+            background-color: var(--stone-dark);
+            color: var(--white);
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 { margin: 0; font-size: 2.2rem; text-transform: uppercase; letter-spacing: 2px; }
+        header p { opacity: 0.9; margin-top: 10px; font-weight: 300; }
+
+        .content-section {
+            padding: 30px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            background: var(--stone-light);
+            border-bottom: 2px solid #ccc;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+
+        .tab:hover { background: #e0e0e0; }
+        .tab.active {
+            background: var(--white);
+            border-bottom: 4px solid var(--construction-yellow);
+            color: var(--slate);
+        }
+
+        /* Interactive Sorter Component */
+        .sorter-ui {
+            background: #f9f9f9;
+            border: 2px dashed #ccc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .aggregate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .agg-item {
+            background: var(--white);
+            border: 2px solid var(--stone-light);
+            padding: 15px;
+            text-align: center;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .agg-item:hover { border-color: var(--stone-dark); transform: scale(1.05); }
+        .agg-item.selected { background: var(--construction-yellow); border-color: var(--stone-dark); }
+
+        .info-panel {
+            background: var(--slate);
+            color: var(--white);
+            padding: 20px;
+            border-radius: 6px;
+            min-height: 120px;
+        }
+
+        .definition {
+            font-style: italic;
+            color: #666;
+            border-left: 4px solid var(--construction-yellow);
+            padding-left: 15px;
+            margin: 20px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .nav-tabs { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1>Construction Aggregates</h1>
+        <p>The "Skeleton" of Modern Infrastructure</p>
+    </header>
+
+    <nav class="nav-tabs">
+        <div class="tab active" onclick="showSection('intro', this)">1. Overview</div>
+        <div class="tab" onclick="showSection('types', this)">2. Common Types</div>
+        <div class="tab" onclick="showSection('sorter', this)">3. Interactive Sorter</div>
+    </nav>
+
+    <section id="intro" class="content-section active">
+        <h2>What are Aggregates?</h2>
+        <p>In construction, <strong>aggregates</strong> are granular materials like sand, gravel, crushed stone, and recycled concrete. They are not just "fillers"—they are the most mined materials in the world!</p>
+        
+        <div class="definition">
+            <strong>Key Concept:</strong> Aggregates typically make up 60% to 80% of a concrete mix. They provide the volume and structural stability required for roads and buildings.
+        </div>
+
+        <h3>Why do we use them?</h3>
+        <ul>
+            <li><strong>Economy:</strong> They are cheaper than cement or asphalt binder.</li>
+            <li><strong>Strength:</strong> They resist wear and support heavy loads.</li>
+            <li><strong>Stability:</strong> They reduce the shrinking and cracking of concrete.</li>
+        </ul>
+    </section>
+
+    <section id="types" class="content-section">
+        <h2>Types of Aggregates</h2>
+        <p>Aggregates are classified by their origin and how they are processed:</p>
+        
+        <table>
+            <tr>
+                <td style="padding: 10px;"><strong>Natural:</strong></td>
+                <td>Gravel and sand taken from riverbeds or pits with minimal processing.</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px;"><strong>Crushed:</strong></td>
+                <td>Quarried rock (like granite or limestone) that is mechanically broken down.</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px;"><strong>Recycled:</strong></td>
+                <td>Crushed glass or old concrete reused to reduce environmental impact.</td>
+            </tr>
+        </table>
+    </section>
+
+    <section id="sorter" class="content-section">
+        <h2>The Aggregate Sorter</h2>
+        <p>Click a material below to see how its size (gradation) determines its use in a construction project.</p>
+
+        <div class="sorter-ui">
+            <div class="aggregate-grid">
+                <div class="agg-item" onclick="selectAgg('Fine Sand', 'Used for masonry mortar and plaster. It creates a smooth finish for brickwork.', 'Size: < 4.75mm')">Fine Sand</div>
+                <div class="agg-item" onclick="selectAgg('Coarse Aggregate', 'Large crushed stones used for heavy structural concrete and foundations.', 'Size: 4.75mm to 37.5mm')">Crushed Stone</div>
+                <div class="agg-item" onclick="selectAgg('Bank Run Gravel', 'Unprocessed gravel used for sub-bases in road construction and filling holes.', 'Size: Varied Mix')">Bank Run Gravel</div>
+                <div class="agg-item" onclick="selectAgg('Riprap', 'Very large stones used to prevent erosion along shorelines or bridge abutments.', 'Size: 100mm - 300mm+')">Riprap</div>
+            </div>
+
+            <div class="info-panel" id="info-panel">
+                <h3 id="agg-title" style="margin-top:0;">Select a material...</h3>
+                <p id="agg-desc">Gradation (the size distribution) is critical for ensuring the concrete has no "voids" or empty air pockets.</p>
+                <small id="agg-size"></small>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        Construction Technology 101 | Interactive Learning Module
+    </footer>
+</div>
+
+<script>
+    function showSection(sectionId, element) {
+        // Hide all sections
+        document.querySelectorAll('.content-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        
+        // Deactivate all tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.classList.remove('active');
+        });
+
+        // Show selected section and activate tab
+        document.getElementById(sectionId).classList.add('active');
+        element.classList.add('active');
+    }
+
+    function selectAgg(name, desc, size) {
+        // Highlight selected item
+        document.querySelectorAll('.agg-item').forEach(item => {
+            item.classList.remove('selected');
+            if(item.innerText === name) item.classList.add('selected');
+        });
+
+        // Update info panel
+        document.getElementById('agg-title').innerText = name;
+        document.getElementById('agg-desc').innerText = desc;
+        document.getElementById('agg-size').innerText = size;
+        
+        // Add a small bounce effect
+        const panel = document.getElementById('info-panel');
+        panel.style.transform = 'scale(1.02)';
+        setTimeout(() => panel.style.transform = 'scale(1)', 100);
+    }
+</script>
+
+</body>
+</html>
